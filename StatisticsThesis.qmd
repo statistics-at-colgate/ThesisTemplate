@@ -1,0 +1,288 @@
+---
+title: "Thesis Title"
+subtitle: "Subtitle"
+author: "First Last"
+date: "December 04, 2026"
+institute: "Colgate University"
+abstract: |
+  This is a brief summary of your thesis (typically 150–250 words). State the research question, data sources, statistical or mathematical methodology, key findings, and broader conclusions.
+
+# Bibliography Details
+bibliography: bib.bib  # Name of bib file in the same folder 
+bibliographystyle: apa                   # Bibliography style
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    fontsize: 11pt
+    geometry:
+      - margin=1in
+    linestretch: 1.5
+    number-sections: true
+    toc: true
+    toc-depth: 3
+    lof: true
+    lot: true
+    cap-location: top
+    colorlinks: true
+    linkcolor: ColgateMaroon
+    citecolor: LakeBlue
+    urlcolor: LakeBlue
+    fig-pos: 'H'
+    tbl-pos: 'H'
+    keep-tex: false
+    include-in-header:
+      text: |
+        \usepackage{xcolor}
+        \definecolor{ColgateMaroon}{HTML}{821019}
+        \definecolor{WinterGray}{HTML}{D2D4D6}
+        \definecolor{DarkMaroon}{HTML}{411217}
+        \definecolor{MapleRed}{HTML}{E10028}
+        \definecolor{LakeBlue}{HTML}{004682}
+        \definecolor{BoxBg}{HTML}{F8F9FA}
+
+        \usepackage{amsmath, amssymb, amsthm}
+        \allowdisplaybreaks
+        \usepackage{booktabs}
+        \usepackage{float}
+        \usepackage{fancyhdr}
+        \usepackage{titlesec}
+        \usepackage[most]{tcolorbox}
+
+        % Section styling matching HTML h1 (ColgateMaroon + WinterGray underline) & h2 (LakeBlue)
+        \titleformat{\section}
+          {\normalfont\Large\bfseries\color{ColgateMaroon}}{\thesection}{1em}{}[{\color{WinterGray}\titlerule[1.5pt]}]
+        \titleformat{\subsection}
+          {\normalfont\large\bfseries\color{LakeBlue}}{\thesubsection}{1em}{}
+
+        % Header and Footer setup
+        \pagestyle{fancy}
+        \fancyhf{}
+        \fancyhead[L]{\small\color{gray} Statistics Senior Thesis}
+        \fancyhead[R]{\small\color{gray} Colgate University}
+        \fancyfoot[C]{\thepage}
+        \renewcommand{\headrulewidth}{0.4pt}
+
+        % Title block
+        \usepackage{titling}
+        \pretitle{%
+          \begin{center}
+          \includegraphics[height=2.5cm]{ColgateSeal.png}\\[1em]
+          \LARGE\bfseries\color{ColgateMaroon}
+        }
+        \posttitle{\par\end{center}\vskip 0.5em}
+
+        % Theorem and Definitions boxes
+        \tcolorboxenvironment{theorem}{
+          blanker, breakable, left=10pt, top=6pt, bottom=6pt, right=8pt,
+          borderline west={3pt}{0pt}{ColgateMaroon}, colback=BoxBg,
+          before skip=10pt, after skip=10pt
+        }
+        \tcolorboxenvironment{lemma}{
+          blanker, breakable, left=10pt, top=6pt, bottom=6pt, right=8pt,
+          borderline west={3pt}{0pt}{ColgateMaroon}, colback=BoxBg,
+          before skip=10pt, after skip=10pt
+        }
+        \tcolorboxenvironment{proposition}{
+          blanker, breakable, left=10pt, top=6pt, bottom=6pt, right=8pt,
+          borderline west={3pt}{0pt}{ColgateMaroon}, colback=BoxBg,
+          before skip=10pt, after skip=10pt
+        }
+        \tcolorboxenvironment{definition}{
+          blanker, breakable, left=10pt, top=6pt, bottom=6pt, right=8pt,
+          borderline west={3pt}{0pt}{ColgateMaroon}, colback=BoxBg,
+          before skip=10pt, after skip=10pt
+        }
+        \tcolorboxenvironment{assumption}{
+          blanker, breakable, left=10pt, top=6pt, bottom=6pt, right=8pt,
+          borderline west={3pt}{0pt}{ColgateMaroon}, colback=BoxBg,
+          before skip=10pt, after skip=10pt
+        }
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    code-fold: true
+    code-line-numbers: true
+    cap-location: top
+    embed-resources: true
+    html-math-method: mathjax
+    title-block-banner: "#D2D4D6"
+    title-block-banner-color: "#821019"
+    subtitle-block-banner-color: "#821019"
+    include-in-header:
+      text: |
+        <style>
+          /* Title banner logo */
+          .quarto-title-banner::before {
+            content: "";
+            display: block;
+            height: 100px;
+            width: 100px;
+            margin-left: 1rem;
+            background-image: url("ColgateSeal.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+          }
+        </style>
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: load-packages
+#| echo: false
+library(tidyverse)
+```
+
+<!-- Custome LaTeX codes -->
+::: {.hidden}
+$$
+\newcommand{\var}{\text{var}}
+\newcommand{\sd}{\text{sd}}
+\newcommand{\cov}{\text{cov}}
+$$
+:::
+
+<!-- Some more R code here to make any printed R code scriptsize -->
+```{r}
+#| echo: false
+default_chunk_hook  <- knitr::knit_hooks$get("chunk")
+
+latex_font_size <- c("Huge", "huge", "LARGE", "Large", 
+                     "large", "normalsize", "small", 
+                     "footnotesize", "scriptsize", "tiny")
+
+knitr::knit_hooks$set(chunk = function(x, options) {
+  x <- default_chunk_hook(x, options)
+  if(options$size %in% latex_font_size) {
+    paste0("\n \\", options$size, "\n\n", 
+      x, 
+      "\n\n \\normalsize"
+    )
+  } else {
+    x
+  }
+})
+
+```
+
+# Introduction
+
+Introduce your problem, motivate why it matters, and summarize your main contributions.
+
+* **Inline citations:** We use @tidyverse to do all of our data wrangling and graphical displays.
+* **Parenthetical citations:** We use the `tidyverse` package to do all of our data wrangling and graphical displays [@tidyverse].
+
+# Literature Review
+
+Discuss relevant background literature, prior work, and/or any necessary theoretical frameworks.
+
+# Model/Methodology
+
+Describe your data, the mathematical formulation, and the statistical model developed or used in the thesis. 
+
+We can put equations on their own centered line.
+$$x = \frac{-b \pm \sqrt{b^{2}-4ac}}{2a}.$${#eq-quadraticformula}
+We can use @eq-quadraticformula for solving equations like $x^{2}+2x-13=0.$ Note that we can cross-reference equations using `@eq-quadraticformula`.
+
+Using $a=1$, $b=2$, and $c=-13$, we find solutions using the quadradic formula. Note that using `align`, we can put a multi-line equation into our document to show solutions or derivations. 
+\begin{align*}
+  x &= \frac{-b \pm \sqrt{b^{2}-4ac}}{2a}\tag{Definition}\\
+    &= \frac{-(2) \pm \sqrt{(2)^{2}-4(1)(-13)}}{2(1)} \tag{Definition}\\
+    &= \frac{-2 \pm \sqrt{56}}{2} \tag{Simplifying}\\
+    &= \frac{-2}{2} \pm \frac{\sqrt{56}}{2} \tag{Rewriting}\\
+    &= \frac{-2}{2} \pm \sqrt{\frac{56}{4}} \tag{Rewriting}\\
+    &= -1  \pm \sqrt{14} \tag{Simplifying}\\
+    &= -4.741657 \textrm{   or   }  2.741657
+\end{align*}
+
+
+::: {.definition #def-exmp}
+This is a **definition**.
+:::
+
+::: {.theorem #thm-exmp}
+This is a **theorem**
+:::
+
+# Results
+
+Present your empirical findings, simulation studies, or proofs.
+
+## Figures
+
+Reference figures using `@fig-scatter` to automatically fill sentences like, 'as shown in @fig-scatter, there is a clear positive linear relationship between $x$ and $y$'.
+
+```{r}
+#| label: fig-scatter
+#| fig-cap: "Scatterplot of simulated data with OLS regression fit."
+#| fig-width: 6.5
+#| fig-height: 3.5
+#| fig-align: center
+set.seed(7272)
+dat <- tibble(x = rnorm(100)) |>
+  mutate(y = 3 + 2*x + rnorm(100))
+
+ggplot(data=dat) + 
+  geom_point(aes(x=x, y=y)) +
+  theme_bw()
+```
+
+## Tables
+
+Reference tables dynamically using `@tbl-summary` (see @tbl-summary). All tables should be cleanly formatted using `knitr::kable()` with `booktabs = TRUE`.
+
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Summary statistics of simulated variables."
+summary_tbl <- dat |>
+  pivot_longer(cols = everything(), names_to = "Variable", values_to = "Value") |>
+  group_by(Variable) |>
+  summarize(
+    N = n(),
+    Mean = round(mean(Value), 3),
+    SD = round(sd(Value), 3),
+    Median = round(median(Value), 3),
+    IQR = round(IQR(Value), 3)
+  )
+knitr::kable(summary_tbl, booktabs = TRUE)
+```
+
+## Callout Boxes
+
+You can highlight key takeaways, assumptions, or definitions using Quarto callout blocks:
+
+::: {.callout-important title="Key Takeaway" icon=false}
+This part is noteworthy or summarizes an important methodological assumption.
+:::
+
+# Discussion & Conclusion
+
+Interpret your results, address limitations (e.g., how well models meet the conditions for use, sample size, generalizability, etc.), and suggest directions for future work.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+\newpage
+
+# Appendix {.appendix}
+
+Include supplementary derivations, extended tables, or reproducible `R` code here. If you want to show code in the appendix with a smaller font size, set `#| echo: true` and `#| size: "scriptsize"`.
+
+```{r}
+#| label: appendix-code
+#| echo: true
+#| eval: false
+#| size: "scriptsize"
+# Example of code displayed in scriptsize using your custom hook
+model <- lm(y ~ x, data = dat)
+summary(model)
+```
